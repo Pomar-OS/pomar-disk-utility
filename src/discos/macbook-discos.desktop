@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Utilitário de Disco
+Name[en]=Disk Utility
+GenericName=Discos e Volumes
+Comment=Ver discos e volumes, verificar, montar, ejetar e apagar discos externos
+Exec=macbook-discos
+Icon=gnome-disk-utility
+Terminal=false
+Categories=System;Utility;Qt;
+Keywords=disco;discos;volume;partição;pendrive;usb;smart;formatar;disk;
+StartupWMClass=macbook-discos
