@@ -6,6 +6,8 @@ Discos internos e externos com uso, saúde (S.M.A.R.T.), Primeiros Socorros, mon
 
 Faz parte do **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, que dá o jeito do Mac a qualquer computador com Ubuntu 24.04, principalmente aos Macs antigos. O desenvolvimento acontece no `pomar-os`; este repositório é uma cópia sincronizada a cada versão, para quem quer estudar ou reaproveitar só este programa.
 
+![Utilitário de Disco](https://raw.githubusercontent.com/Pomar-OS/pomar-os/main/docs/imagens/utilitario-de-disco.webp)
+
 ## O que faz
 
 - Nomes amigáveis: EFI, Macintosh HD (macOS), Recovery, Linux

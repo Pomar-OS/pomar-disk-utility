@@ -174,6 +174,8 @@ def main():
         assert 'LVM' in nomes['sda4'], nomes['sda4']
         sdb = dm.carregar(json.loads(js(SDB)))[0]
         assert sdb.filhos[0].nome == 'PENDRIVE' and sdb.nome.startswith('SanDisk Cruzer'), (sdb.nome, sdb.filhos[0].nome)
+        vda = no('vda', 'disk', 21474836480, tran='virtio', vendor='0x1af4', pttype='gpt')
+        assert dm.carregar({'blockdevices': [vda]})[0].nome == 'Disco Virtual Media'  # id PCI não vira nome
 
     @caso
     def volumes_sem_repetir_o_lvm():

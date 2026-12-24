@@ -11,6 +11,7 @@
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ from PyQt5.QtWidgets import (QActionGroup, QApplication, QComboBox, QDialog, QFo
                              QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QPushButton, QScrollArea,
                              QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 SERVIDOR = 'macbook-discos-' + str(os.getuid())
 AZUL = QColor(10, 132, 255)
 VERDE = QColor(52, 199, 89)
@@ -189,9 +190,10 @@ def carregar(dados):
 
 def nome_amigavel(x):
     if x.e_disco and not (x.fstype and not x.filhos):
-        nome = x.modelo or x.fabricante or 'Disco'
-        if x.fabricante and x.modelo and x.tran == 'usb' and not x.modelo.lower().startswith(x.fabricante.lower()):
-            nome = f'{x.fabricante} {x.modelo}'
+        fab = '' if re.fullmatch(r'0x[0-9a-fA-F]+', x.fabricante) else x.fabricante  # id PCI (virtio), não é nome
+        nome = x.modelo or fab or ('Disco Virtual' if x.tran == 'virtio' else 'Disco')
+        if fab and x.modelo and x.tran == 'usb' and not x.modelo.lower().startswith(fab.lower()):
+            nome = f'{fab} {x.modelo}'
         return nome + (' Media' if x.tipo_bloco == 'disk' else '')
     fs, pt = x.fstype, x.parttype
     if fs in NAO_MONTAVEIS_MAC or pt in (PT_CORESTORAGE, PT_APFS) and not fs == 'hfsplus':
